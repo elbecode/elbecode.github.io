@@ -31,13 +31,19 @@ class MetadataParser(HTMLParser):
         self.meta: dict[str, str] = {}
         self.links: list[dict[str, str]] = []
         self.elements: list[dict[str, str]] = []
+        self.nav_links: list[dict[str, str]] = []
         self.json_ld: list[str] = []
         self._in_json_ld = False
+        self._in_nav = False
         self._script_parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key: value or "" for key, value in attrs}
         self.elements.append({"tag": tag, **values})
+        if tag == "nav":
+            self._in_nav = True
+        elif tag == "a" and self._in_nav:
+            self.nav_links.append(values)
         if tag == "meta":
             key = values.get("property") or values.get("name")
             if key:
@@ -53,6 +59,8 @@ class MetadataParser(HTMLParser):
             self._script_parts.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "nav":
+            self._in_nav = False
         if tag == "script" and self._in_json_ld:
             self.json_ld.append("".join(self._script_parts))
             self._in_json_ld = False
@@ -66,12 +74,30 @@ def check(condition: bool, message: str) -> None:
 def main() -> None:
     with (ROOT / "_data" / "social.yml").open(encoding="utf-8") as source:
         social = yaml.safe_load(source)
+    with (ROOT / "_data" / "nav.yml").open(encoding="utf-8") as source:
+        navigation = yaml.safe_load(source)
+    expected_nav = [item["url"] for item in navigation]
+    redirects = {
+        "requirements-engineering.html": "/requirements-engineering/",
+        "library-development.html": "/library-development/",
+        "open-source.html": "/open-source/",
+        "homelab.html": "/homelab/",
+    }
 
     for key, (relative_path, expected_path) in PAGES.items():
         html_path = SITE / relative_path
         check(html_path.is_file(), f"Missing built page: {html_path}")
+        html = html_path.read_text(encoding="utf-8")
+        check("{{" not in html and "{%" not in html, f"Unrendered Liquid syntax in {relative_path}")
         parser = MetadataParser()
-        parser.feed(html_path.read_text(encoding="utf-8"))
+        parser.feed(html)
+
+        nav_urls = [link.get("href", "") for link in parser.nav_links]
+        check(nav_urls == expected_nav, f"Incorrect or missing rendered navigation for {key}")
+        current_links = [link for link in parser.nav_links if link.get("aria-current") == "page"]
+        expected_current = [item["url"] for item in navigation if item["key"] == key]
+        check([link.get("href", "") for link in current_links] == expected_current,
+              f"Incorrect active navigation item for {key}")
 
         canonical = f"{BASE_URL}{expected_path}"
         art_elements = [element for element in parser.elements if "hero-art" in element.get("class", "").split()]
@@ -116,6 +142,21 @@ def main() -> None:
         check(len(person["sameAs"]) == 3, f"Expected three public profile links for {key}")
         check(webpage is not None and webpage["url"] == canonical, f"WebPage data missing or incorrect for {key}")
         check(webpage["author"]["@id"] == person["@id"], f"Person reference mismatch for {key}")
+
+    for filename, destination in redirects.items():
+        redirect_path = SITE / filename
+        check(redirect_path.is_file(), f"Missing legacy URL redirect: {redirect_path}")
+        html = redirect_path.read_text(encoding="utf-8")
+        parser = MetadataParser()
+        parser.feed(html)
+        check(parser.meta.get("robots") == "noindex", f"Legacy redirect should be noindex: {filename}")
+        check(any(link.get("rel") == "canonical" and link.get("href") == f"{BASE_URL}{destination}"
+                  for link in parser.links), f"Incorrect canonical URL in {filename}")
+        check(any(element.get("http-equiv", "").lower() == "refresh"
+                  and element.get("content") == f"0; url={destination}" for element in parser.elements),
+              f"Missing meta refresh in {filename}")
+        check(any(element.get("tag") == "a" and element.get("href") == destination
+                  for element in parser.elements), f"Missing fallback link in {filename}")
 
     llms = (SITE / "llms.txt").read_text(encoding="utf-8")
     check("# Elbe Code" in llms, "llms.txt is missing its title")

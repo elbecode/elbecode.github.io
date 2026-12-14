@@ -21,5 +21,6 @@ author:
 
 exclude:
   - README.md
+  - Makefile
   - scripts
   - tests

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v={{ site.time | date: '%s' }}">
   {% if page.hero_art %}<script src="/assets/hero-motion.js" defer></script>{% endif %}
 </head>
 <body>
