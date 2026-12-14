@@ -14,6 +14,7 @@
 .theme-green {
   --accent-a: #a8ff78;
   --accent-b: #39ff14;
+  --gradient: linear-gradient(135deg, var(--accent-a), var(--accent-b));
   --glow: rgba(57, 255, 20, .20);
   --tint: #10251a;
 }
@@ -21,6 +22,7 @@
 .theme-red {
   --accent-a: #ff7a7a;
   --accent-b: #ff073a;
+  --gradient: linear-gradient(135deg, var(--accent-a), var(--accent-b));
   --glow: rgba(255, 7, 58, .20);
   --tint: #28131a;
 }
