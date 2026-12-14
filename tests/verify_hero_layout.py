@@ -22,7 +22,7 @@ window.addEventListener('load', () => {
   const headline = document.querySelector('h1');
   const style = getComputedStyle(art);
   check(style.position === 'absolute', 'Artwork stays out of document flow');
-  check(Number(style.opacity) <= .06, 'Artwork opacity is at most six percent');
+  check(Math.abs(Number(style.opacity) - .15) < .001, 'Artwork opacity is fifteen percent');
   check(getComputedStyle(hero).minHeight === '0px', 'No artwork-specific minimum height');
   check(headline.getBoundingClientRect().top < 400, 'Headline appears without scrolling');
   check(document.documentElement.scrollWidth <= innerWidth, 'No horizontal overflow');
@@ -42,7 +42,7 @@ window.addEventListener('load', () => {
 class LayoutHandler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
         path = urlparse(self.path).path
-        if path in ("/", "/homelab/"):
+        if path in ("/", "/homelab/", "/requirements-engineering/", "/library-development/", "/open-source/"):
             source = ROOT / "_site" / path.lstrip("/") / "index.html"
             html = source.read_text(encoding="utf-8").replace("</body>", CHECK_SCRIPT + "</body>")
             data = html.encode("utf-8")
@@ -68,7 +68,7 @@ def main() -> None:
         thread.start()
         try:
             for width in (1440, 600):
-                for path in ("/", "/homelab/"):
+                for path in ("/", "/requirements-engineering/", "/library-development/", "/open-source/", "/homelab/"):
                     with tempfile.TemporaryDirectory(prefix=".browser-check-", dir=ROOT) as profile:
                         result = subprocess.run(
                             [chrome, "--headless", "--no-sandbox", "--disable-gpu",

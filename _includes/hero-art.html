@@ -1,4 +1,122 @@
-{% if page.hero_art == 'harbor' %}
+{% if page.hero_art == 'library' %}
+<svg class="hero-art hero-art--library" viewBox="0 0 800 620" role="presentation" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="2" opacity=".55">
+      <path d="M287 266h58m230-46h66v72h-66m-70 109v-68h-42m-87-67h-38v-69h-33m33 69v115h-27m-58 0h-47v-75h47"/>
+      <path d="M345 240h-34v-73h34m118 0h46v48m-118 64v87h-54m-30-135h-40m272 157h47v-62h41" stroke-dasharray="5 8"/>
+    </g>
+    <g stroke-width="2.5">
+      <rect x="72" y="203" width="215" height="126" rx="8" opacity=".75"/>
+      <path d="M72 235h215M92 219h8m12 0h8m12 0h8" opacity=".65"/>
+      <rect x="345" y="111" width="230" height="198" rx="10" opacity=".88"/>
+      <path d="M345 148h230M367 130h8m12 0h8m12 0h8" opacity=".72"/>
+      <rect x="300" y="355" width="242" height="139" rx="8" opacity=".75"/>
+      <path d="M300 387h242M320 371h8m12 0h8m12 0h8" opacity=".65"/>
+      <rect x="641" y="252" width="104" height="72" rx="8" opacity=".8"/>
+    </g>
+    <g stroke-width="1.5" opacity=".6">
+      <path d="M96 260h73v20H96zm0 32h111v12H96zm0 20h82v8h-82z"/>
+      <path d="M370 177h180v104H370zm12 15h58v74h-58zm72 0h91m-91 18h91m-91 18h65m-65 18h82"/>
+      <path d="M325 414h191m-191 18h122m-122 18h154m-154 18h72"/>
+      <path d="M668 274h49m-49 14h34m-34 14h41"/>
+    </g>
+    <path d="M456 198h31m-16-16v32" stroke-width="3" opacity=".8"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="287" cy="266" r="4" class="hero-art__light hero-art__light--pulse"/>
+    <circle cx="575" cy="220" r="4" class="hero-art__light"/>
+    <circle cx="458" cy="361" r="4" class="hero-art__light hero-art__light--pulse"/>
+    <circle cx="641" cy="288" r="4" class="hero-art__light"/>
+  </g>
+  <g fill="currentColor" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2" opacity=".56">
+    <text x="88" y="353">CORE MODULE</text>
+    <text x="360" y="332">PUBLIC API</text>
+    <text x="315" y="518">TESTS &amp; RELEASES</text>
+    <text x="650" y="345">USERS</text>
+  </g>
+</svg>
+{% elsif page.hero_art == 'requirements' %}
+<svg class="hero-art hero-art--requirements" viewBox="0 0 800 620" role="presentation" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="2" opacity=".55">
+      <path d="M191 310h73m159-107h59v107h-59m0 0h59v110h-59m102-110h61m-61 0v-99h68m-68 99v104h68"/>
+      <path d="M264 310v-107h54m-54 107v107h54m157-214v-55h74m-74 269v56h74" stroke-dasharray="5 8"/>
+    </g>
+    <circle cx="142" cy="310" r="49" stroke-width="2.5" opacity=".8"/>
+    <path d="M126 310h32m-16-16v32" stroke-width="3" opacity=".75"/>
+    <g stroke-width="2.5">
+      <rect x="318" y="150" width="164" height="108" rx="8" opacity=".76"/>
+      <rect x="318" y="258" width="164" height="104" rx="8" opacity=".88"/>
+      <rect x="318" y="362" width="164" height="108" rx="8" opacity=".76"/>
+      <rect x="608" y="190" width="145" height="240" rx="9" opacity=".85"/>
+      <path d="M608 229h145" opacity=".7"/>
+    </g>
+    <g stroke-width="1.5" opacity=".65">
+      <path d="M340 180h115m-115 18h79m-79 18h98"/>
+      <path d="M340 287h115m-115 18h95m-95 18h72"/>
+      <path d="M340 393h115m-115 18h84m-84 18h104"/>
+      <path d="M633 258h22l8 8 15-17m-45 63h22l8 8 15-17m-45 63h22l8 8 15-17" stroke-width="2.5"/>
+      <path d="M688 260h43m-43 62h43m-43 62h43"/>
+    </g>
+  </g>
+  <g fill="currentColor">
+    <circle cx="264" cy="310" r="4" class="hero-art__light hero-art__light--pulse"/>
+    <circle cx="482" cy="203" r="4" class="hero-art__light"/>
+    <circle cx="482" cy="310" r="4" class="hero-art__light hero-art__light--pulse"/>
+    <circle cx="482" cy="417" r="4" class="hero-art__light"/>
+    <circle cx="608" cy="310" r="4" class="hero-art__light hero-art__light--pulse"/>
+  </g>
+  <g fill="currentColor" font-family="ui-monospace, monospace" font-size="13" letter-spacing="2" opacity=".56">
+    <text x="142" y="382" text-anchor="middle">NEED</text>
+    <text x="336" y="243">SCOPE</text>
+    <text x="336" y="347">QUALITY</text>
+    <text x="336" y="454">CONSTRAINTS</text>
+    <text x="630" y="215">ACCEPTANCE</text>
+    <text x="630" y="458">VERIFIABLE</text>
+  </g>
+</svg>
+{% elsif page.hero_art == 'opensource' %}
+<svg class="hero-art hero-art--opensource" viewBox="0 0 800 620" role="presentation" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="2" opacity=".58">
+      <path d="M258 222h89m206 0h74M258 222v174h89m206 0h74M454 323v73m0 0v77h105"/>
+      <path d="M258 222h42v-62h58m195 62h38v-61h39m-180 200v-49" stroke-dasharray="5 8"/>
+    </g>
+    <g stroke-width="2.5">
+      <rect x="77" y="159" width="181" height="126" rx="9" opacity=".8"/>
+      <rect x="547" y="159" width="181" height="126" rx="9" opacity=".8"/>
+      <rect x="77" y="345" width="181" height="103" rx="9" opacity=".72"/>
+      <rect x="559" y="345" width="169" height="103" rx="9" opacity=".72"/>
+      <path d="M347 184c0-20 48-36 107-36s107 16 107 36v212c0 20-48 36-107 36s-107-16-107-36z" opacity=".9"/>
+      <path d="M347 184c0 20 48 36 107 36s107-16 107-36m-214 0c0 20 48 36 107 36s107-16 107-36m-214 70c0 20 48 36 107 36s107-16 107-36m-214 70c0 20 48 36 107 36s107-16 107-36" opacity=".72"/>
+    </g>
+    <g stroke-width="1.5" opacity=".68">
+      <path d="M99 192h49m-49 15h89m-89 15h65m-65 15h103"/>
+      <path d="M570 192h126m-126 15h91m-91 15h112m-112 15h74"/>
+      <path d="M100 373h59m-59 16h112m-112 16h88"/>
+      <path d="M581 373h112m-112 16h81m-81 16h99"/>
+      <path d="M433 185h42m-21-15v30" stroke-width="2.5"/>
+      <path d="M415 472h78m-39-18v36m-25-18 25-18 25 18-25 18z"/>
+    </g>
+    <path d="M154 266c14-25 39-25 53 0-7 11-15 17-26 17s-20-6-27-17zm15-11c4-7 10-10 15-10" stroke-width="2" opacity=".72"/>
+    <path d="M605 257h64v-28h-64zm10-19h12m8 0h23m-43 11h34" stroke-width="1.5" opacity=".7"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="258" cy="222" r="4" class="hero-art__light hero-art__light--pulse"/>
+    <circle cx="547" cy="222" r="4" class="hero-art__light"/>
+    <circle cx="258" cy="396" r="4" class="hero-art__light"/>
+    <circle cx="547" cy="396" r="4" class="hero-art__light hero-art__light--pulse"/>
+    <circle cx="454" cy="323" r="4" class="hero-art__light hero-art__light--pulse"/>
+  </g>
+  <g fill="currentColor" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.5" opacity=".56">
+    <text x="93" y="304">FOOD DATA</text>
+    <text x="563" y="304">RECIPES</text>
+    <text x="91" y="468">CONTRIBUTIONS</text>
+    <text x="574" y="468">TOOLING</text>
+    <text x="454" y="457" text-anchor="middle">SHARED DATA</text>
+  </g>
+</svg>
+{% elsif page.hero_art == 'harbor' %}
 <svg class="hero-art hero-art--harbor" viewBox="0 0 800 600" role="presentation" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="harbor-container-ribs" width="10" height="32" patternUnits="userSpaceOnUse">
@@ -43,7 +161,7 @@
   </g>
 </svg>
 {% else %}
-<svg class="hero-art" viewBox="0 0 540 760" role="presentation" aria-hidden="true" focusable="false">
+<svg class="hero-art hero-art--homelab" viewBox="0 0 540 760" role="presentation" aria-hidden="true" focusable="false">
   <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
     <path d="M86 64h368a12 12 0 0 1 12 12v602a12 12 0 0 1-12 12H86a12 12 0 0 1-12-12V76a12 12 0 0 1 12-12Z" stroke-width="3" opacity=".8"/>
     <path d="M99 81h342v567H99zM116 95v536m308-536v536M86 120h368M86 651h368" stroke-width="1.5" opacity=".58"/>

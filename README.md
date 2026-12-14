@@ -12,7 +12,8 @@ Personal site, built by GitHub Pages (Jekyll).
 - `<slug>.html` — compatibility redirects for the former page URLs; keep these
   while old links may still be in use
 - `assets/social/` — generated 1200×630 PNG previews used by Open Graph
-- `_includes/hero-art.html` — decorative harbor and Homelab rack illustrations; their optional
+- `_includes/hero-art.html` — page-specific harbor, library, requirements, open-source and
+  Homelab illustrations; their optional
   scroll effect is isolated in `assets/hero-motion.js`
 
 ## Adding a page
@@ -41,16 +42,15 @@ Personal site, built by GitHub Pages (Jekyll).
 
 ## Decorative hero artwork
 
-The home page uses `hero_art: harbor` and the `hero--harbor` modifier for an original
-inline SVG of container cranes, a ship and water. Homelab uses `hero_art: true` for
-the rack prototype. Both include `hero-art.html` inside a `hero hero--art` section.
+Each page uses a distinct inline SVG: the home page's harbor, the Homelab rack, connected
+library modules, a requirements-to-acceptance flow, or an open-data network. Set `hero_art`
+in the page front matter and include `hero-art.html` inside a `hero hero--art` section.
 No reference photograph is shipped or embedded. Colours inherit the page theme.
 
 The artwork remains visible without JavaScript and is hidden from screen readers.
-It is absolutely positioned, adds no height to the hero and uses only 4–6% opacity.
+It is absolutely positioned, adds no height to the hero and uses 15% opacity.
 Status lights pulse slowly; optional scroll movement is capped at 32 pixels and
 disabled at widths up to 800px. `prefers-reduced-motion` disables both effects.
-Other pages remain unchanged until their own motifs have been designed.
 
 ## Search and sharing metadata
 

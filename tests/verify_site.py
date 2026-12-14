@@ -102,18 +102,20 @@ def main() -> None:
         canonical = f"{BASE_URL}{expected_path}"
         art_elements = [element for element in parser.elements if "hero-art" in element.get("class", "").split()]
         motion_scripts = [element for element in parser.elements if element.get("src") == "/assets/hero-motion.js"]
-        if key in ("index", "homelab"):
-            check(len(art_elements) == 1, f"Expected one hero illustration on {key}")
-            check(art_elements[0].get("tag") == "svg", f"Expected inline SVG on {key}")
-            check(art_elements[0].get("aria-hidden") == "true", "Hero illustration should be hidden from assistive technology")
-            check(art_elements[0].get("focusable") == "false", "Hero illustration should not receive focus")
-            check(len(motion_scripts) == 1 and "defer" in motion_scripts[0], f"Expected deferred motion script on {key}")
-            check(("hero-art--harbor" in art_elements[0].get("class", "").split()) == (key == "index"),
-                  f"Incorrect hero illustration for {key}")
-            check((SITE / "assets/hero-motion.js").is_file(), "Missing built motion script")
-        else:
-            check(not art_elements, f"Unexpected hero illustration on {key}")
-            check(not motion_scripts, f"Unexpected hero motion script on {key}")
+        expected_art = {
+            "index": "hero-art--harbor",
+            "requirements": "hero-art--requirements",
+            "library": "hero-art--library",
+            "opensource": "hero-art--opensource",
+            "homelab": "hero-art--homelab",
+        }[key]
+        check(len(art_elements) == 1, f"Expected one hero illustration on {key}")
+        check(art_elements[0].get("tag") == "svg", f"Expected inline SVG on {key}")
+        check(art_elements[0].get("aria-hidden") == "true", "Hero illustration should be hidden from assistive technology")
+        check(art_elements[0].get("focusable") == "false", "Hero illustration should not receive focus")
+        check(len(motion_scripts) == 1 and "defer" in motion_scripts[0], f"Expected deferred motion script on {key}")
+        check(expected_art in art_elements[0].get("class", "").split(), f"Incorrect hero illustration for {key}")
+        check((SITE / "assets/hero-motion.js").is_file(), "Missing built motion script")
 
         check(any(link.get("rel") == "canonical" and link.get("href") == canonical for link in parser.links),
               f"Incorrect or missing canonical URL for {key}")
