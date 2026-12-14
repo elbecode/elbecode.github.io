@@ -1,29 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="library">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Library Development | Elbe Code</title>
   <meta name="description" content="Building small, reusable libraries: clear APIs, versioning discipline and documentation that respects the people who use them.">
   <link rel="stylesheet" href="styles.css">
+  <script src="site.js"></script>
 </head>
-<body class="theme-green">
-  <header>
-    <div class="container topbar">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="elbe-code-logo-green.svg" alt="" aria-hidden="true">
-        <span>Elbe Code</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="index.html#focus">Focus Areas</a>
-        <a href="index.html#about">About</a>
-        <a href="requirements-engineering.html">Requirements</a>
-        <a href="library-development.html" aria-current="page">Library Development</a>
-        <a href="open-source.html">Open Source</a>
-        <a href="homelab.html">Homelab</a>
-      </nav>
-    </div>
-  </header>
+<body>
+  <header id="site-header"></header>
 
   <main class="container">
     <section class="hero" id="top">
@@ -91,14 +77,6 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      © <span id="year">2026</span> Elbe Code · Personal site on software engineering and architecture
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <footer id="site-footer"></footer>
 </body>
 </html>
