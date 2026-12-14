@@ -1,19 +1,19 @@
 (function () {
   var pages = {
-    index: { theme: '', logo: 'elbe-code-logo.svg' },
-    requirements: { theme: 'theme-purple', logo: 'elbe-code-logo-purple.svg' },
-    library: { theme: 'theme-green', logo: 'elbe-code-logo-green.svg' },
-    opensource: { theme: 'theme-orange', logo: 'elbe-code-logo-orange.svg' },
-    homelab: { theme: 'theme-red', logo: 'elbe-code-logo-red.svg' }
+    index: { theme: '', logo: '/elbe-code-logo.svg' },
+    requirements: { theme: 'theme-purple', logo: '/elbe-code-logo-purple.svg' },
+    library: { theme: 'theme-green', logo: '/elbe-code-logo-green.svg' },
+    opensource: { theme: 'theme-orange', logo: '/elbe-code-logo-orange.svg' },
+    homelab: { theme: 'theme-red', logo: '/elbe-code-logo-red.svg' }
   };
 
   var nav = [
-    { key: 'focus', label: 'Focus Areas', href: 'index.html#focus', anchor: '#focus' },
-    { key: 'about', label: 'About', href: 'index.html#about', anchor: '#about' },
-    { key: 'requirements', label: 'Requirements', href: 'requirements-engineering.html' },
-    { key: 'library', label: 'Library Development', href: 'library-development.html' },
-    { key: 'opensource', label: 'Open Source', href: 'open-source.html' },
-    { key: 'homelab', label: 'Homelab', href: 'homelab.html' }
+    { key: 'focus', label: 'Focus Areas', href: '/#focus', anchor: '#focus' },
+    { key: 'about', label: 'About', href: '/#about', anchor: '#about' },
+    { key: 'requirements', label: 'Requirements', href: '/requirements-engineering/' },
+    { key: 'library', label: 'Library Development', href: '/library-development/' },
+    { key: 'opensource', label: 'Open Source', href: '/open-source/' },
+    { key: 'homelab', label: 'Homelab', href: '/homelab/' }
   ];
 
   var current = document.documentElement.getAttribute('data-page') || 'index';
@@ -34,7 +34,7 @@
 
       header.innerHTML =
         '<div class="container topbar">\n' +
-        '      <a class="brand" href="index.html">\n' +
+        '      <a class="brand" href="/">\n' +
         '        <img class="brand-logo" src="' + page.logo + '" alt="" aria-hidden="true">\n' +
         '        <span>Elbe Code</span>\n' +
         '      </a>\n' +
