@@ -19,6 +19,22 @@
   --tint: #10251a;
 }
 
+.theme-purple {
+  --accent-a: #d16bff;
+  --accent-b: #b026ff;
+  --gradient: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+  --glow: rgba(176, 38, 255, .22);
+  --tint: #1f1430;
+}
+
+.theme-orange {
+  --accent-a: #ffc46b;
+  --accent-b: #ff6a00;
+  --gradient: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+  --glow: rgba(255, 106, 0, .20);
+  --tint: #2a1b0d;
+}
+
 .theme-red {
   --accent-a: #ff7a7a;
   --accent-b: #ff073a;
