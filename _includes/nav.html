@@ -1,0 +1,11 @@
+<div class="container topbar">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="{{ page.logo }}" alt="" aria-hidden="true">
+        <span>Elbe Code</span>
+      </a>
+      <nav aria-label="Main navigation">
+        {%- for item in site.data.nav %}
+        <a href="{{ item.url }}"{% if item.key == page.page_key %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {%- endfor %}
+      </nav>
+    </div>

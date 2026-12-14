@@ -1,0 +1,18 @@
+- key: focus
+  label: Focus Areas
+  url: /#focus
+- key: about
+  label: About
+  url: /#about
+- key: requirements
+  label: Requirements
+  url: /requirements-engineering/
+- key: library
+  label: Library Development
+  url: /library-development/
+- key: opensource
+  label: Open Source
+  url: /open-source/
+- key: homelab
+  label: Homelab
+  url: /homelab/

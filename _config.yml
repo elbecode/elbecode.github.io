@@ -1,0 +1,6 @@
+title: Elbe Code
+description: Personal site on software engineering and architecture
+url: https://www.elbe-co.de
+
+exclude:
+  - README.md

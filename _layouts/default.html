@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"{% if page.theme %} class="{{ page.theme }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <link rel="icon" href="{{ page.logo }}" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    {% include nav.html %}
+  </header>
+
+  <main class="container">
+{{ content }}
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; {{ site.time | date: '%Y' }} Elbe Code &middot; Personal site on software engineering and architecture
+    </div>
+  </footer>
+</body>
+</html>
