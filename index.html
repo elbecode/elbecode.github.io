@@ -5,212 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elbe Code | Staff Engineer &amp; Software Architecture</title>
   <meta name="description" content="The personal site of a staff engineer: software architecture, technical leadership, code quality and operating systems that stay understandable over time.">
-  <style>
-    :root {
-      --bg: #0d1117;
-      --surface: #111827;
-      --line: #30363d;
-      --text: #e6edf3;
-      --muted: #9aa4b2;
-      --accent-a: #00f2fe;
-      --accent-b: #4facfe;
-      --gradient: linear-gradient(135deg, var(--accent-a), var(--accent-b));
-    }
-
-    * { box-sizing: border-box; }
-
-    html,
-    body {
-      background: var(--bg);
-      overscroll-behavior-y: none;
-    }
-
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #1a2332 0%, var(--bg) 42%);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .container {
-      width: min(1080px, 92vw);
-      margin: 0 auto;
-    }
-
-    header {
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(4px);
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      letter-spacing: .2px;
-    }
-
-    .brand-logo {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: .95rem;
-    }
-
-    nav a:hover { color: var(--text); }
-
-    .hero {
-      display: grid;
-      gap: 26px;
-      padding: 72px 0 52px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      line-height: 1.15;
-    }
-
-    .accent {
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      max-width: 70ch;
-      font-size: 1.05rem;
-    }
-
-    .intro {
-      margin: 0;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    .cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      color: #051018;
-      background: var(--gradient);
-    }
-
-    .btn-secondary {
-      color: var(--text);
-      border-color: var(--line);
-      background: rgba(255, 255, 255, .02);
-    }
-
-    section {
-      padding: 26px 0;
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.5rem;
-    }
-
-    .grid {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .015));
-    }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 1.07rem;
-    }
-
-    .card p,
-    .card li {
-      color: var(--muted);
-      margin: 0;
-      font-size: .96rem;
-    }
-
-    ul { margin: 10px 0 0 18px; padding: 0; }
-
-    .about {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: 1.2fr .8fr;
-    }
-
-    .pillars {
-      display: grid;
-      gap: 12px;
-    }
-
-    .pillar {
-      border-left: 3px solid #2f99fd;
-      padding-left: 12px;
-      color: var(--muted);
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      margin-top: 36px;
-      padding: 22px 0 36px;
-      color: var(--muted);
-      font-size: .93rem;
-    }
-
-    @media (max-width: 800px) {
-      .about { grid-template-columns: 1fr; }
-      nav { display: none; }
-      .hero { padding-top: 52px; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <div class="container topbar">
-      <div class="brand">
+      <a class="brand" href="index.html">
         <img class="brand-logo" src="elbe-code-logo.svg" alt="" aria-hidden="true">
         <span>Elbe Code</span>
-      </div>
+      </a>
       <nav aria-label="Main navigation">
         <a href="#focus">Focus Areas</a>
         <a href="#about">About</a>
         <a href="#principles">Principles</a>
-        <a href="#github">GitHub</a>
+        <a href="library-development.html">Library Development</a>
+        <a href="homelab.html">Homelab</a>
       </nav>
     </div>
   </header>
@@ -229,7 +38,7 @@
       </p>
       <div class="cta">
         <a class="btn btn-primary" href="#focus">Explore my focus areas</a>
-        <a class="btn btn-secondary" href="https://github.com/elbecode" target="_blank" rel="noreferrer">View GitHub</a>
+        <a class="btn btn-secondary" href="#projects">Side projects</a>
       </div>
     </section>
 
@@ -290,16 +99,28 @@
       </div>
     </section>
 
-    <section id="github" class="card" style="margin-top: 18px;">
-      <h2>Code &amp; Projects</h2>
+    <section id="projects">
+      <h2>Beyond the Day Job</h2>
       <p class="lead">
-        If you would like to see some code, my public work and experiments live on GitHub.
+        Two areas I keep working on outside of client and company code: building reusable
+        libraries, and running infrastructure at a quality level I can actually rely on.
       </p>
-      <p class="cta">
-        <a class="btn btn-primary" href="https://github.com/elbecode" target="_blank" rel="noreferrer">github.com/elbecode</a>
-        <a class="btn btn-secondary" href="https://github.com/dwarfex" target="_blank" rel="noreferrer">github.com/dwarfex</a>
-        <a class="btn btn-secondary" href="https://github.com/somecoding" target="_blank" rel="noreferrer">github.com/somecoding</a>
-      </p>
+      <div class="grid" style="margin-top: 16px;">
+        <article class="card">
+          <h3>Library Development</h3>
+          <p>Small, reusable building blocks with clear APIs, versioning discipline and a focus on the people who consume them.</p>
+          <p class="cta" style="margin-top: 14px;">
+            <a class="btn btn-secondary" href="library-development.html">Read more</a>
+          </p>
+        </article>
+        <article class="card">
+          <h3>Homelab</h3>
+          <p>A production-grade lab in a 42U rack: servers, storage, networking and automation — the place where I learn infrastructure hands-on.</p>
+          <p class="cta" style="margin-top: 14px;">
+            <a class="btn btn-secondary" href="homelab.html">Read more</a>
+          </p>
+        </article>
+      </div>
     </section>
   </main>
 
