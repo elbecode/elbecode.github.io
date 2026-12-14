@@ -1,0 +1,21 @@
+# Elbe Code
+
+> Personal site by Elbe Code, a staff engineer focused on software architecture, technical leadership and engineering quality.
+
+Elbe Code explores how software, teams and production infrastructure fit together. The site covers professional engineering practice as well as public side projects and a personal homelab.
+
+## Pages
+
+- [Overview — Staff Engineer and Software Architecture](https://www.elbe-co.de/)
+- [Requirements Engineering](https://www.elbe-co.de/requirements-engineering/): clarify needs, constraints and acceptance criteria before implementation, including AI-assisted development.
+- [Library Development](https://www.elbe-co.de/library-development/): reusable libraries, API design, compatibility, tests and release discipline.
+- [Open Source](https://www.elbe-co.de/open-source/): contributions around open food data, an open recipe database and supporting tools.
+- [Homelab](https://www.elbe-co.de/homelab/): production-grade infrastructure in a 42U rack, operations and home automation.
+
+## Public profiles
+
+- [GitHub — dwarfex](https://github.com/dwarfex)
+- [GitHub — somecoding](https://github.com/somecoding)
+- [GitHub — elbecode](https://github.com/elbecode)
+
+This file is a concise guide to public site content. It does not define access permissions or content-use preferences.

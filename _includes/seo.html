@@ -1,0 +1,72 @@
+{% assign social = site.data.social.pages[page.page_key] %}
+{% unless social %}
+  {% assign social = site.data.social.pages.index %}
+{% endunless %}
+{% assign page_title = page.title | strip_html %}
+{% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
+{% assign image_url = social.image | default: site.data.social.default_image | absolute_url %}
+{% capture person_id %}{{ site.author.url }}#person{% endcapture %}
+{% capture website_id %}{{ site.url }}/#website{% endcapture %}
+{% capture webpage_id %}{{ canonical_url }}#webpage{% endcapture %}
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta name="author" content="{{ site.author.name | escape }}">
+<link rel="canonical" href="{{ canonical_url | escape }}">
+<link rel="icon" href="{{ page.logo | default: '/elbe-code-logo.svg' | escape }}" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ canonical_url | escape }}">
+<meta property="og:image" content="{{ image_url | escape }}">
+<meta property="og:image:width" content="{{ site.data.social.image_width }}">
+<meta property="og:image:height" content="{{ site.data.social.image_height }}">
+<meta property="og:image:alt" content="{{ social.alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page.description | escape }}">
+<meta name="twitter:image" content="{{ image_url | escape }}">
+<meta name="twitter:image:alt" content="{{ social.alt | escape }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.author.name | jsonify }},
+      "url": {{ site.author.url | jsonify }},
+      "jobTitle": {{ site.author.job_title | jsonify }},
+      "description": {{ site.author.description | jsonify }},
+      "sameAs": {{ site.author.same_as | jsonify }},
+      "knowsAbout": {{ site.author.knows_about | jsonify }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    },
+    {
+      "@type": "WebPage",
+      "@id": {{ webpage_id | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ page_title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "author": { "@id": {{ person_id | jsonify }} },
+      "about": { "@id": {{ person_id | jsonify }} },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": {{ image_url | jsonify }},
+        "width": {{ site.data.social.image_width }},
+        "height": {{ site.data.social.image_height }},
+        "caption": {{ social.alt | jsonify }}
+      }
+    }
+  ]
+}
+</script>

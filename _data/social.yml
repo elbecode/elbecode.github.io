@@ -1,0 +1,50 @@
+image_width: 1200
+image_height: 630
+default_image: /assets/social/home.png
+
+pages:
+  index:
+    image: /assets/social/home.png
+    logo: /elbe-code-logo.svg
+    accent_start: "#00f2fe"
+    accent_end: "#4facfe"
+    eyebrow: "STAFF ENGINEER · SOFTWARE ARCHITECTURE"
+    headline: "Building systems that stay understandable."
+    subtitle: "Software architecture, technical leadership and engineering quality."
+    alt: "Elbe Code — Staff Engineer focused on software architecture and engineering quality."
+  requirements:
+    image: /assets/social/requirements-engineering.png
+    logo: /elbe-code-logo-purple.svg
+    accent_start: "#d16bff"
+    accent_end: "#b026ff"
+    eyebrow: "REQUIREMENTS ENGINEERING"
+    headline: "The questions you answer before you build."
+    subtitle: "Clear, testable requirements prevent expensive surprises — especially in AI-assisted development."
+    alt: "Elbe Code — Requirements Engineering: clarify the problem before building the solution."
+  library:
+    image: /assets/social/library-development.png
+    logo: /elbe-code-logo-green.svg
+    accent_start: "#a8ff78"
+    accent_end: "#39ff14"
+    eyebrow: "LIBRARY DEVELOPMENT"
+    headline: "Code that other people have to live with."
+    subtitle: "Reusable libraries, careful API design, versioning discipline and clear documentation."
+    alt: "Elbe Code — Library Development: reusable libraries with thoughtful APIs."
+  opensource:
+    image: /assets/social/open-source.png
+    logo: /elbe-code-logo-orange.svg
+    accent_start: "#ffc46b"
+    accent_end: "#ff6a00"
+    eyebrow: "OPEN SOURCE"
+    headline: "Open data, turned into something useful."
+    subtitle: "Contributing to open food data, an open recipe database and the tooling around them."
+    alt: "Elbe Code — Open Source: open food and recipe data with useful supporting tools."
+  homelab:
+    image: /assets/social/homelab.png
+    logo: /elbe-code-logo-red.svg
+    accent_start: "#ff7a7a"
+    accent_end: "#ff073a"
+    eyebrow: "HOMELAB"
+    headline: "My own small data center."
+    subtitle: "A production-grade 42U rack for learning infrastructure, operations and home automation."
+    alt: "Elbe Code — Homelab: a production-grade 42U rack and personal data center."

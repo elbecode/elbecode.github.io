@@ -2,5 +2,24 @@ title: Elbe Code
 description: Personal site on software engineering and architecture
 url: https://www.elbe-co.de
 
+author:
+  name: Elbe Code
+  url: https://www.elbe-co.de/
+  job_title: Staff Engineer
+  description: Staff engineer focused on software architecture, technical leadership, engineering quality and production systems.
+  same_as:
+    - https://github.com/dwarfex
+    - https://github.com/somecoding
+    - https://github.com/elbecode
+  knows_about:
+    - Software Architecture
+    - Requirements Engineering
+    - Library Development
+    - Open Source Software
+    - Infrastructure and Operations
+    - Home Automation
+
 exclude:
   - README.md
+  - scripts
+  - tests
